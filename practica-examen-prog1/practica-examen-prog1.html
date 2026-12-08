@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de Examen Programación I</title>
+<meta name="claude:search" content="Respuestas de una práctica de examen de Programación I en Java: análisis de código, corrección de errores de lógica y desarrollo de clases hijas. Documento de lectura con portada universitaria, secciones por pregunta, bloques de código con botón Copiar y un resumen de puntos por parte. Parecido a una tarea resuelta o solucionario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a graded homework document, calm and exact
+   IDEA a printed exam answer sheet: cover block, numbered questions, answers set under each
+   PICTURE the 100-point score bar split by part, with each question as a segment
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
+   TYPE Spectral 500 titles + Inter body + JetBrains Mono code
+   LAYOUT cover band with title left and score picture under it; one reading column; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mut:light-dark(#5b5f6b,#a3a7b8);--blue:light-dark(#1d2bd8,#8e98ff);--line:light-dark(#dcdee4,#2a2d40);--code:light-dark(#f3f4f7,#161828);--soft:light-dark(#eef0ff,#1a1d3a);--ok:light-dark(#0d7a4a,#5fd39d);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+.uni{font-weight:700;margin:0}
+.meta{color:var(--mut);margin:2px 0 0;font-size:15px}
+h1{font:600 clamp(32px,5vw,48px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:22px 0 10px;text-wrap:balance}
+.lead{font-size:17px;max-width:66ch;margin:0 0 22px}
+.cover{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:4px 24px;font-size:15px;margin:0 0 26px}
+.cover div{border-top:1px solid var(--line);padding:6px 0}
+.cover b{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.blank{display:inline-block;min-width:12em;border-bottom:1px solid var(--ink);height:1.2em}
+.score{margin:0}
+.bar{display:flex;height:58px;border-radius:6px;overflow:hidden;gap:2px}
+.bar a{display:flex;align-items:flex-end;padding:6px 8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar a:hover,.bar a:focus-visible{filter:brightness(1.15);outline:none}
+.p1{background:#1d2bd8}.p2{background:#4b57e6}.p3{background:#14110f}
+:root[data-theme=dark] .p3{background:#3a3f63}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p3{background:#3a3f63}}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;font-size:14px}
+.legend span{display:block;color:var(--mut)}
+.legend strong{font:600 26px/1.1 Spectral,Georgia,serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{background:var(--soft);color:var(--blue);outline:none}
+@media(max-width:900px){nav{position:static}}
+h2{font:600 30px/1.1 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.part{border-top:1px solid var(--line)}
+.part>.wrap>p.sub{color:var(--mut);margin:0 0 20px}
+article{padding:22px 0;border-top:1px solid var(--line)}
+article:first-of-type{border-top:0}
+h3{font:600 21px/1.2 Spectral,Georgia,serif;margin:0 0 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h3 small{font:600 13px Inter,sans-serif;color:var(--blue);white-space:nowrap}
+.ctx{color:var(--mut);margin:0 0 12px;font-size:15px}
+.q{display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 6px;margin:10px 0}
+.q>b{color:var(--blue)}
+.q p{margin:0 0 6px}
+.code{position:relative;margin:8px 0 6px}
+pre{overflow-x:auto;margin:0;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:14px/1.55 "JetBrains Mono",Consolas,monospace}
+pre.bad{border-left:3px solid var(--bad)}
+pre.good{border-left:3px solid var(--ok)}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:inherit}
+.tag{font-size:13px;font-weight:600;margin:10px 0 2px}
+.tag.bad{color:var(--bad)}.tag.good{color:var(--ok)}
+.copy{position:absolute;top:6px;right:6px;font:600 13px Inter,sans-serif;color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px 10px;min-height:32px;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--blue);outline:none}
+.note{background:var(--soft);border-radius:6px;padding:12px 16px;margin:10px 0 0}
+.note p{margin:0}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.files{grid-template-columns:minmax(0,1fr)}.legend strong{font-size:22px}}
+@media(max-width:600px){.bar{height:46px}.bar a{font-size:12px;padding:4px 6px}h2{font-size:26px}}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media print{nav,.copy{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <p class="uni">Universidad Latina de Costa Rica</p>
+  <p class="meta">Facultad de Ingenierías y TICs · Escuela de Tecnologías de la Información y Comunicación</p>
+  <h1>Práctica de Examen: ensayo para la Prueba 2</h1>
+  <p class="lead">Respuestas de las Partes I (Análisis) y II (Corrección de errores) y código de la Parte III (Desarrollo). Temas: POO, arreglos de objetos y matrices en Java.</p>
+  <div class="cover">
+   <div><b>Curso</b>INTI-LISBISOF 011SP · Programación I</div>
+   <div><b>Profesor</b><span class="blank" aria-label="por completar"></span></div>
+   <div><b>Estudiante</b>Davis Estrada Valladares</div>
+   <div><b>Sede y fecha</b>Sede Central, San Pedro · Diciembre, 2026</div>
+  </div>
+  <figure class="score" aria-label="Distribución de los 100 puntos">
+   <div class="bar">
+    <a class="p1" href="#parte-1" style="flex:30">Análisis</a>
+    <a class="p2" href="#parte-2" style="flex:20">Errores</a>
+    <a class="p3" href="#parte-3" style="flex:50">Desarrollo</a>
+   </div>
+   <div class="legend">
+    <div><strong>30 pts</strong><span>Parte I · preguntas 1 a 5</span></div>
+    <div><strong>20 pts</strong><span>Parte II · preguntas 6 a 8</span></div>
+    <div><strong>50 pts</strong><span>Parte III · Perro y Gato</span></div>
+   </div>
+  </figure>
+ </div>
+</header>
+
+<nav aria-label="Secciones"><div class="scroll">
+ <a href="#p1">P1 Refugio</a><a href="#p2">P2 Matriz</a><a href="#p3">P3 Null</a><a href="#p4">P4 Polimorfismo</a><a href="#p5">P5 Encapsulamiento</a><a href="#p6">P6 this</a><a href="#p7">P7 Promedio</a><a href="#p8">P8 Cuadrícula</a><a href="#parte-3">Parte III</a>
+</div></nav>
+
+<section class="band part" id="parte-1">
+ <div class="wrap">
+  <h2>Parte I · Análisis</h2>
+  <p class="sub">Cinco preguntas de leer código, respondidas sin ejecutar nada.</p>
+
+  <article id="p1">
+   <h3>Pregunta 1 · Arreglo con contador static <small>6 puntos</small></h3>
+   <p class="ctx">Se registran tres mascotas, se elimina la primera corriendo las demás y se imprimen <code>usados</code> y <code>Mascota.getTotal()</code>.</p>
+   <div class="q"><b>a)</b><div><p>Imprime, en este orden:</p><div class="code"><pre><code>2
+3</code></pre></div></div></div>
+   <div class="q"><b>b)</b><div><p><code>usados</code> cuenta cuántas mascotas hay guardadas ahora en el arreglo: subió a 3 al registrar las tres y bajó a 2 al eliminar la primera. <code>Mascota.getTotal()</code> devuelve el contador <code>static</code>, que cuenta cuántos objetos Mascota se han creado con <code>new</code>. Ese contador pertenece a la clase y no a un objeto; eliminar una mascota del arreglo no lo hace bajar, por eso sigue en 3.</p></div></div>
+   <div class="q"><b>c)</b><div><p>En <code>r[0]</code> quedó <strong>Michi</strong>. El ciclo corrió los elementos a la izquierda: <code>r[0]</code> tomó el valor de <code>r[1]</code> (Michi) y <code>r[1]</code> el de <code>r[2]</code> (Rocky).</p></div></div>
+  </article>
+
+  <article id="p2">
+   <h3>Pregunta 2 · Tamaños de una matriz <small>6 puntos</small></h3>
+   <p class="ctx"><code>int[][] m = new int[3][4];</code> guarda 3 sucursales durante 4 días.</p>
+   <div class="q"><b>a)</b><div><p><code>m.length</code> vale <strong>3</strong>: la cantidad de filas (sucursales).</p></div></div>
+   <div class="q"><b>b)</b><div><p><code>m[0].length</code> vale <strong>4</strong>: la cantidad de columnas de la fila 0 (días).</p></div></div>
+   <div class="q"><b>c)</b><div><p>Encabezados de los dos ciclos:</p><div class="code"><pre><code>for (int i = 0; i &lt; m.length; i++) {          // filas
+    for (int j = 0; j &lt; m[i].length; j++) {   // columnas
+        // m[i][j]
+    }
+}</code></pre></div></div></div>
+  </article>
+
+  <article id="p3">
+   <h3>Pregunta 3 · Recorrer hasta length <small>6 puntos</small></h3>
+   <p class="ctx">El arreglo tiene capacidad para 5 mascotas, pero solo dos posiciones tienen datos.</p>
+   <div class="q"><b>a)</b><div><p>Imprime <strong>2 nombres</strong> (Michi y Rocky) antes de fallar.</p></div></div>
+   <div class="q"><b>b)</b><div><p>Falla con <strong>NullPointerException</strong> en la <strong>tercera vuelta</strong>, cuando <code>i = 2</code>. En <code>r[2]</code> hay <code>null</code> y no se puede llamar <code>getNombre()</code> sobre <code>null</code>. El ciclo recorre <code>r.length</code> (5), que es la capacidad, y no la cantidad de datos.</p></div></div>
+   <div class="q"><b>c)</b><div><p>Ciclo corregido, recorriendo solo hasta <code>usados</code>:</p><div class="code"><pre class="good"><code>for (int i = 0; i &lt; usados; i++) {
+    System.out.println(r[i].getNombre());
+}</code></pre></div></div></div>
+  </article>
+
+  <article id="p4">
+   <h3>Pregunta 4 · Herencia y sobrescritura <small>6 puntos</small></h3>
+   <p class="ctx">Perro y Gato heredan de Animal y sobrescriben <code>sonido()</code>; el <code>toString()</code> está solo en el padre.</p>
+   <div class="q"><b>a)</b><div><p>Imprime:</p><div class="code"><pre><code>Firulais dice Guau
+Michi dice Miau
+Rocky dice Guau</code></pre></div></div></div>
+   <div class="q"><b>b)</b><div><p>Aunque el arreglo es de tipo Animal, cada posición guarda un objeto real distinto (un Perro o un Gato). Cuando <code>toString()</code> llama a <code>sonido()</code>, Java decide en tiempo de ejecución qué versión usar según el tipo real del objeto, no según el tipo de la variable. Por eso a un Perro le ejecuta el <code>sonido()</code> de Perro y a un Gato el de Gato.</p></div></div>
+   <div class="q"><b>c)</b><div><p>Se llama <strong>polimorfismo</strong>: un mismo llamado se comporta distinto según el objeto. El mecanismo también se conoce como enlace dinámico.</p></div></div>
+  </article>
+
+  <article id="p5">
+   <h3>Pregunta 5 · Clase mal diseñada <small>6 puntos</small></h3>
+   <p class="ctx">La clase Producto tiene <code>public String nombre</code> y <code>public double precio</code>.</p>
+   <div class="q"><b>a)</b><div><p>Se rompe el <strong>encapsulamiento</strong>: los atributos son <code>public</code> y cualquier clase puede modificarlos directamente, sin ningún control.</p></div></div>
+   <div class="q"><b>b)</b><div><p>Línea que demuestra el problema:</p><div class="code"><pre class="bad"><code>p.precio = -5000;   // un precio negativo, y nadie lo impide</code></pre></div></div></div>
+   <div class="q"><b>c)</b><div><p>Los dos cambios son: declarar los atributos <strong>private</strong> (<code>private String nombre; private double precio;</code>) y agregar <strong>getters y setters</strong>, con validación en el setter; por ejemplo, que <code>setPrecio</code> rechace valores negativos.</p></div></div>
+  </article>
+ </div>
+</section>
+
+<section class="band part" id="parte-2">
+ <div class="wrap">
+  <h2>Parte II · Corrección de errores</h2>
+  <p class="sub">Los tres programas compilan y corren, pero dan resultados equivocados. En cada uno: a) la línea que está mal, b) qué provoca y c) cómo debe quedar.</p>
+
+  <article id="p6">
+   <h3>Pregunta 6 · Imprime «null cuesta 0.0» <small>7 puntos</small></h3>
+   <div class="q"><b>a)</b><div><p>Las dos asignaciones del constructor:</p><div class="code"><pre class="bad"><code>nombre = nombre;
+precio = precio;</code></pre></div></div></div>
+   <div class="q"><b>b)</b><div><p>El parámetro tiene el mismo nombre que el atributo, así que dentro del constructor «nombre» se refiere al parámetro. El programa se asigna el parámetro a sí mismo y nunca toca el atributo, que se queda con su valor por defecto: <code>null</code> para el String y <code>0.0</code> para el double. Por eso imprime «null cuesta 0.0».</p></div></div>
+   <div class="q"><b>c)</b><div><p>Se usa <code>this</code> para referirse al atributo:</p><div class="code"><pre class="good"><code>this.nombre = nombre;
+this.precio = precio;</code></pre></div></div></div>
+  </article>
+
+  <article id="p7">
+   <h3>Pregunta 7 · Promedio de la primera columna <small>7 puntos</small></h3>
+   <div class="q"><b>a)</b><div><p>La línea del promedio:</p><div class="code"><pre class="bad"><code>System.out.println(suma / (double) v[0].length);</code></pre></div></div></div>
+   <div class="q"><b>b)</b><div><p>La suma está bien (10 + 5 + 8 = 23), pero se divide entre <code>v[0].length</code>, la cantidad de <strong>columnas</strong> (4), cuando hay que dividir entre la cantidad de <strong>filas</strong> (3), que son los valores sumados. Da 23 / 4 = 5.75 en lugar de 23 / 3 = 7.67.</p></div></div>
+   <div class="q"><b>c)</b><div><p>Línea corregida:</p><div class="code"><pre class="good"><code>System.out.println(suma / (double) v.length);</code></pre></div></div></div>
+   <div class="note"><p><strong>¿Por qué es más peligroso?</strong> No da ninguna señal de error: no lanza excepción y el resultado parece razonable, porque 5.75 es un promedio creíble. En las preguntas 6 y 8 la salida es visiblemente rara, pero aquí, si nadie supiera de antemano que el resultado correcto es 7.67, el dato equivocado se aceptaría como bueno y se usaría para tomar decisiones. Además, en una matriz cuadrada filas y columnas son iguales y el error nunca se notaría.</p></div>
+  </article>
+
+  <article id="p8">
+   <h3>Pregunta 8 · Seis números en seis líneas <small>6 puntos</small></h3>
+   <div class="q"><b>a)</b><div><p>El salto de línea, que está dentro del ciclo de las columnas:</p><div class="code"><pre class="bad"><code>System.out.println();</code></pre></div></div></div>
+   <div class="q"><b>b)</b><div><p>Como el <code>println()</code> está dentro del <code>for</code> de <code>j</code>, el programa salta de línea después de cada número, y por eso salen los seis uno debajo del otro.</p></div></div>
+   <div class="q"><b>c)</b><div><p>La línea es la misma, pero se mueve fuera del ciclo interno, justo después de su llave de cierre, para saltar de línea al terminar cada fila:</p><div class="code"><pre class="good"><code>for (int i = 0; i &lt; m.length; i++) {
+    for (int j = 0; j &lt; m[0].length; j++) {
+        System.out.print(m[i][j] + " ");
+    }
+    System.out.println();
+}</code></pre></div></div></div>
+  </article>
+ </div>
+</section>
+
+<section class="band part" id="parte-3">
+ <div class="wrap">
+  <h2>Parte III · Desarrollo</h2>
+  <p class="sub">Las dos clases hijas que faltaban. Cada una hereda de Animal, pasa nombre y edad al padre con <code>super</code> y escribe los dos métodos abstractos.</p>
+  <div class="files">
+   <div><p class="tag">Perro.java</p><div class="code"><pre><code>public class Perro extends Animal {
+
+    public Perro(String nombre, int edad) {
+        super(nombre, edad);
+    }
+
+    @Override
+    public String sonido() {
+        return "Guau";
+    }
+
+    @Override
+    public String getTipo() {
+        return "Perro";
+    }
+}</code></pre></div></div>
+   <div><p class="tag">Gato.java</p><div class="code"><pre><code>public class Gato extends Animal {
+
+    public Gato(String nombre, int edad) {
+        super(nombre, edad);
+    }
+
+    @Override
+    public String sonido() {
+        return "Miau";
+    }
+
+    @Override
+    public String getTipo() {
+        return "Gato";
+    }
+}</code></pre></div></div>
+  </div>
+  <p class="tag good">Salida al ejecutar Refugio</p>
+  <div class="code"><pre class="good"><code>=== ANIMALES DEL REFUGIO ===
+1. Firulais (Perro) - 3 anios - dice Guau
+2. Michi (Gato) - 5 anios - dice Miau
+3. Rocky (Perro) - 1 anios - dice Guau
+
+Animales registrados: 3
+Promedio de edad: 3.0
+El mayor es: Michi con 5 anios</code></pre></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Programación I · Práctica de Examen · Entrega: miércoles 9 de diciembre de 2026, 5:00 p.m.</div></footer>
+
+<script>
+{
+  for (const box of document.querySelectorAll('.code')) {
+    const pre = box.querySelector('pre');
+    if (!pre || pre.textContent.split('\n').length < 2) continue;
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copiar';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copiado'; }
+      catch (e) { b.textContent = 'No se pudo'; }
+      setTimeout(() => { b.textContent = 'Copiar'; }, 1600);
+    });
+    box.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>
