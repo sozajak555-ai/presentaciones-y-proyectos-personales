@@ -10,12 +10,12 @@ En este documento se responden las Partes I (Análisis) y II (Corrección de err
 
 # Parte I: Análisis
 ## Pregunta 1
-**a)** Imprime, en este orden:
+**a)** Los números que se imprimen son, en este orden:
 @@2
 @@3
-**b)** La variable usados cuenta cuántas mascotas hay guardadas en este momento dentro del arreglo: subió a 3 al registrar las tres y bajó a 2 cuando se eliminó la primera. En cambio, Mascota.getTotal() devuelve el contador static, que cuenta cuántos objetos Mascota se han creado con new. Ese contador pertenece a la clase y no a un objeto; eliminar una mascota del arreglo no lo hace bajar, por eso sigue en 3.
+**b)** La variable usados cuenta las mascotas que están guardadas en el arreglo: llegó a 3 cuando se registraron y bajó a 2 cuando se eliminó a Firulais. En cambio, Mascota.getTotal() devuelve un contador static que cuenta todas las mascotas creadas con new; ese contador no baja cuando se elimina una del arreglo, por eso sigue en 3.
 
-**c)** En r[0] quedó **Michi**. El ciclo corrió los elementos una posición a la izquierda: r[0] tomó el valor de r[1] (Michi) y r[1] tomó el de r[2] (Rocky).
+**c)** En la posición r[0] quedó **Michi**, después de que Firulais fue eliminado. El ciclo corrió todas las mascotas una posición a la izquierda, así que r[0] tomó lo que había en r[1].
 
 ## Pregunta 2
 **a)** m.length vale **3**, que es la cantidad de filas (sucursales).
