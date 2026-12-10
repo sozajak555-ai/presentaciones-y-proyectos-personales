@@ -12,7 +12,7 @@ En este trabajo se explica el sistema binario y sus cuatro operaciones básicas,
 # Parte I: Sistema binario y conversiones
 
 ## ¿Qué es el sistema binario y por qué se usa en computación?
-El sistema binario es un sistema de numeración posicional en base 2. Solo usa dos dígitos, el 0 y el 1, llamados *bits* (de *binary digit*). Igual que en el sistema decimal, el valor de cada dígito depende de su posición, pero aquí cada posición vale una potencia de 2: 1, 2, 4, 8, 16, 32, y así sucesivamente, de derecha a izquierda (Mano & Ciletti, 2013).
+Un sistema binario es un sistema de numeración que utiliza la base 2 de la aritmética. Este solo se representa con dos cifras: 0 y 1; por eso es de base 2. Este proceso se usa en computadoras y sistemas para realizar todos los procesos.
 
 Se usa en computación porque los circuitos electrónicos trabajan de forma natural con dos estados: hay voltaje o no lo hay, un transistor conduce o no conduce. Distinguir solo dos niveles es mucho más confiable y barato que distinguir diez, y además el ruido eléctrico difícilmente convierte un 0 en un 1. Por eso toda la memoria, los registros y las operaciones del procesador se construyen sobre bits, que se agrupan en bytes de 8 bits (Tanenbaum & Austin, 2013).
 
