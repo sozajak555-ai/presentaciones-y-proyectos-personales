@@ -21,6 +21,7 @@ public class Acceso extends javax.swing.JFrame {
      */
     public Acceso() {
         initComponents();
+        setTitle("Juego de Memoria - Acceso");
     }
     public void setUsados(int usados) {
         this.usados = usados;
@@ -32,6 +33,12 @@ public class Acceso extends javax.swing.JFrame {
 
     public int getUsados() {
         return usados;
+    }
+
+    private void limpiar() {
+        txtUsuario.setText("");
+        passworld1.setText("");
+        txtUsuario.requestFocus();
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -120,6 +127,7 @@ public class Acceso extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        limpiar();
         Registro registrarse = new Registro(jugador,usados,this);
         registrarse.setVisible(true);
         this.setVisible(false);
@@ -140,6 +148,7 @@ public class Acceso extends javax.swing.JFrame {
         }
         if (encontrado != null) {
             //muestra la ventana de tablero
+            limpiar();
             Tablero juego = new Tablero(encontrado, this);
             //muestra la ventana y oculta la ventana de acceso
             juego.setVisible(true);
