@@ -21,7 +21,7 @@ public class Acceso extends javax.swing.JFrame {
      */
     public Acceso() {
         initComponents();
-        setTitle("Juego de Memoria - Acceso");
+        setTitle("-Juego de Memoria-");
     }
     public void setUsados(int usados) {
         this.usados = usados;
